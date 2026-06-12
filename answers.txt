@@ -1,27 +1,75 @@
-16/
-1. Ưu điểm của đa hình
-- Cho phép cùng một phương thức (toString(), play(), …) hoạt động khác nhau tùy theo đối tượng cụ thể.
-- Giúp code ngắn gọn, dễ bảo trì vì không cần viết nhiều câu lệnh if/else để phân biệt loại đối tượng.
-- Tăng khả năng mở rộng: khi thêm lớp mới, chỉ cần override phương thức, không phải sửa code cũ.
-- Tạo sự linh hoạt trong việc xử lý tập hợp các đối tượng khác nhau thông qua cùng một interface hoặc lớp cha.
-2. Vai trò của kế thừa để đạt đa hình
-- Inheritance cho phép các lớp con kế thừa phương thức từ lớp cha và override lại theo cách riêng.
-- Nhờ kế thừa, ta có thể lưu trữ nhiều loại đối tượng khác nhau trong cùng một danh sách kiểu lớp cha (List<Media>).
-- Khi gọi phương thức trên lớp cha, Java sẽ tự động chọn phiên bản override của lớp con tại runtime → chính là đa hình.
-3.Khác biệt giữa đa hình và kế thừa
-- Inheritance là quan hệ cấu trúc: lớp con kế thừa thuộc tính và phương thức từ lớp cha.
-- Polymorphism là hành vi động: cùng một lời gọi phương thức nhưng thực thi khác nhau tùy đối tượng.
-- Inheritance là nền tảng để có Polymorphism, nhưng hai khái niệm không đồng nhất:
-- Kế thừa nói về quan hệ “is-a” giữa các lớp.
-- Đa hình nói về cách các đối tượng phản ứng khác nhau với cùng một lời gọi phương thức.
+LAB05 – ANSWERS
 
-17/
-1. Class nào implements Comparable?
-- Lớp Media (hoặc lớp con nếu muốn quy tắc riêng).
-2. Cách viết compareTo()?
-- Override trong Media: so sánh theo title, nếu trùng thì theo cost.
-3. Có thể có nhiều quy tắc sắp xếp với Comparable không?
-- Không. Mỗi lớp chỉ có một quy tắc mặc định. Muốn nhiều quy tắc phải dùng Comparator.
-4. DVD có quy tắc khác (title → length giảm dần → cost) thì sao?
-- Override compareTo() riêng trong lớp DigitalVideoDisc để áp dụng quy tắc đó.
+1. Why do Swing components need to be added to the content pane instead of directly to a JFrame?
 
+Các thành phần Swing là các thành phần lightweight (nhẹ). Vì vậy, chúng nên được thêm vào content pane của một container cấp cao như JFrame. Content pane chịu trách nhiệm quản lý và hiển thị các thành phần Swing.
+
+2. What are the differences between AWT and Swing?
+
+* Các thành phần AWT phụ thuộc vào hệ điều hành gốc (heavyweight – nặng).
+* Các thành phần Swing được viết hoàn toàn bằng Java (lightweight – nhẹ).
+* Swing cung cấp nhiều widget hơn và các tính năng giao diện đồ họa phong phú hơn.
+* Các thành phần Swing thường bắt đầu bằng chữ cái “J” (JFrame, JButton, JLabel, JTextField, v.v.).
+* Swing hỗ trợ cơ chế look-and-feel có thể thay đổi (pluggable look-and-feel).
+
+3. What is the purpose of Layout Managers?
+
+Layout Manager tự động sắp xếp các thành phần giao diện trong một container. Chúng giúp tạo ra các giao diện linh hoạt có thể thích ứng với các kích thước màn hình và độ phân giải khác nhau.
+
+4. What is the role of ActionListener?
+
+ActionListener được sử dụng để xử lý các sự kiện hành động được tạo ra bởi các thành phần giao diện như nút bấm, menu item và text field. Khi một sự kiện xảy ra, phương thức actionPerformed() sẽ được thực thi.
+
+5. Why use JavaFX instead of Swing?
+
+JavaFX cung cấp:
+
+* Hỗ trợ thiết kế giao diện tốt hơn.
+* Hỗ trợ CSS để tạo kiểu giao diện.
+* FXML để tách biệt giao diện người dùng và logic chương trình.
+* Hỗ trợ đa phương tiện và hoạt ảnh (animation) phong phú.
+* Các điều khiển hiện đại và quản lý scene dễ dàng hơn.
+
+6. What is FXML?
+
+FXML là một ngôn ngữ dựa trên XML được JavaFX sử dụng để mô tả giao diện người dùng theo cách khai báo (declarative). Nó giúp tách biệt phần thiết kế giao diện với logic của ứng dụng.
+
+7. What is the role of a Controller in JavaFX?
+
+Controller xử lý các tương tác của người dùng và việc xử lý sự kiện cho giao diện dựa trên FXML. Nó kết nối các phần tử giao diện với logic của ứng dụng.
+
+8. What is the purpose of @FXML?
+
+@FXML cho phép JavaFX tự động liên kết (inject) các thành phần giao diện được định nghĩa trong tệp FXML vào các trường dữ liệu và phương thức của controller.
+
+9. What is ObservableList?
+
+ObservableList là một tập hợp dữ liệu tự động thông báo cho các điều khiển JavaFX khi nội dung của nó thay đổi, cho phép giao diện người dùng được cập nhật tự động.
+
+10. What is FilteredList?
+
+FilteredList là một lớp bao bọc (wrapper) của ObservableList, chỉ hiển thị những phần tử thỏa mãn một điều kiện (predicate) được chỉ định.
+
+11. Why is exception handling important?
+
+Xử lý ngoại lệ giúp ngăn ứng dụng bị sập đột ngột và cho phép chương trình phục hồi một cách hợp lý khi xảy ra lỗi.
+
+12. What is PlayerException?
+
+PlayerException là một ngoại lệ do người dùng tự định nghĩa, được sử dụng khi một đối tượng phương tiện (media) không thể phát được, ví dụ như khi DVD hoặc CD có độ dài không hợp lệ (không dương).
+
+13. Why should play() declare throws PlayerException?
+
+Phương thức play() có thể gặp phải dữ liệu media không hợp lệ. Việc khai báo throws PlayerException buộc nơi gọi phương thức phải xử lý các tình huống này một cách phù hợp.
+
+14. Why use try-catch when calling play()?
+
+Sử dụng try-catch giúp ngăn ứng dụng bị dừng hoạt động khi xảy ra PlayerException và cho phép hiển thị thông báo lỗi cho người dùng.
+
+15. How should equals() be implemented in Media?
+
+Hai đối tượng Media được xem là bằng nhau nếu chúng có cùng tiêu đề (title). Việc cài đặt nên kiểm tra giá trị null và sử dụng instanceof trước khi ép kiểu (type casting).
+
+16. What is the benefit of an exception hierarchy?
+
+Hệ thống phân cấp ngoại lệ tổ chức các ngoại lệ có liên quan thông qua cơ chế kế thừa, giúp tăng khả năng bảo trì chương trình và cho phép xử lý ngoại lệ một cách tổng quát hơn.
