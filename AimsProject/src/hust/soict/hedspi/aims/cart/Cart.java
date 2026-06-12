@@ -1,13 +1,16 @@
 package hust.soict.hedspi.aims.cart;
 
 import hust.soict.hedspi.aims.media.Media;
-import java.util.ArrayList;
-import java.util.Collections;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class Cart {
-    private ArrayList<Media> itemsOrdered = new ArrayList<>();
+    private ObservableList<Media> itemsOrdered = FXCollections.observableArrayList();
 
-    // Thêm media vào giỏ
+    public ObservableList<Media> getItemsOrdered() {
+        return itemsOrdered;
+    }
+
     public void addMedia(Media media) {
         if (!itemsOrdered.contains(media)) {
             itemsOrdered.add(media);
@@ -17,7 +20,6 @@ public class Cart {
         }
     }
 
-    // Xóa media khỏi giỏ
     public void removeMedia(Media media) {
         if (itemsOrdered.remove(media)) {
             System.out.println(media.getTitle() + " has been removed from the cart.");
@@ -26,7 +28,6 @@ public class Cart {
         }
     }
 
-    // In giỏ hàng
     public void print() {
         System.out.println("***********************CART***********************");
         for (int i = 0; i < itemsOrdered.size(); i++) {
@@ -35,7 +36,6 @@ public class Cart {
         System.out.println("**************************************************");
     }
 
-    // Tính tổng tiền
     public float totalCost() {
         float total = 0;
         for (Media media : itemsOrdered) {
@@ -44,7 +44,6 @@ public class Cart {
         return total;
     }
 
-    // Tìm theo ID
     public void searchById(int id) {
         for (Media media : itemsOrdered) {
             if (media.getId() == id) {
@@ -55,7 +54,6 @@ public class Cart {
         System.out.println("No media found with ID " + id);
     }
 
-    // Tìm theo Title
     public void searchByTitle(String title) {
         for (Media media : itemsOrdered) {
             if (media.getTitle().equalsIgnoreCase(title)) {
@@ -66,13 +64,11 @@ public class Cart {
         System.out.println("No media found with title " + title);
     }
 
-    // Sắp xếp theo Title → Cost
     public void sortByTitleCost() {
-        Collections.sort(itemsOrdered, Media.COMPARE_BY_TITLE_COST);
+        FXCollections.sort(itemsOrdered, Media.COMPARE_BY_TITLE_COST);
     }
 
-    // Sắp xếp theo Cost → Title
     public void sortByCostTitle() {
-        Collections.sort(itemsOrdered, Media.COMPARE_BY_COST_TITLE);
+        FXCollections.sort(itemsOrdered, Media.COMPARE_BY_COST_TITLE);
     }
 }

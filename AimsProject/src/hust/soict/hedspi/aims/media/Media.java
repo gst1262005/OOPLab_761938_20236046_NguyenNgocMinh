@@ -2,13 +2,12 @@ package hust.soict.hedspi.aims.media;
 
 import java.util.Comparator;
 
-public abstract class Media {
+public abstract class Media implements Comparable<Media> {
     private int id;
     private String title;
     private String category;
     private float cost;
 
-    // Constructor
     public Media(int id, String title, String category, float cost) {
         this.id = id;
         this.title = title;
@@ -16,31 +15,44 @@ public abstract class Media {
         this.cost = cost;
     }
 
-    // Getter
     public int getId() { return id; }
     public String getTitle() { return title; }
     public String getCategory() { return category; }
     public float getCost() { return cost; }
 
-    // equals(): Media được coi là giống nhau nếu title trùng nhau
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof Media) {
-            Media other = (Media) obj;
-            return this.title.equalsIgnoreCase(other.title);
+        if (obj == null) {
+            return false;
         }
-        return false;
+        if (!(obj instanceof Media)) {
+            return false;
+        }
+        Media other = (Media) obj;
+        if (this.title == null || other.title == null) {
+            return false;
+        }
+        return this.title.equalsIgnoreCase(other.title)
+                && Float.compare(this.cost, other.cost) == 0;
     }
 
-    // toString(): mặc định
+    @Override
+    public int compareTo(Media other) {
+        if (other == null) {
+            throw new NullPointerException();
+        }
+        int titleCompare = this.getTitle().compareToIgnoreCase(other.getTitle());
+        if (titleCompare != 0) {
+            return titleCompare;
+        }
+        return Float.compare(this.getCost(), other.getCost());
+    }
+
     @Override
     public String toString() {
         return "Media - " + title + " - " + category + " - Cost: " + cost + " $";
     }
 
-    // Comparator: Title → Cost
     public static final Comparator<Media> COMPARE_BY_TITLE_COST = new MediaComparatorByTitleCost();
-
-    // Comparator: Cost → Title
     public static final Comparator<Media> COMPARE_BY_COST_TITLE = new MediaComparatorByCostTitle();
 }

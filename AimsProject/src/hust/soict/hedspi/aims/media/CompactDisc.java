@@ -1,5 +1,7 @@
 package hust.soict.hedspi.aims.media;
 
+import hust.soict.hedspi.aims.exception.PlayerException;
+
 import java.util.ArrayList;
 
 public class CompactDisc extends Disc {
@@ -47,18 +49,20 @@ public class CompactDisc extends Disc {
         }
         return sb.toString();
     }
-    // Phương thức play
-    public void play() {
+
+    @Override
+    public void play() throws PlayerException {
         if (getLength() <= 0) {
-            System.out.println("This CD cannot be played.");
-            return;
+            System.err.println("ERROR: CD length is invalid.");
+            throw new PlayerException("ERROR: CD length is invalid.");
         }
         System.out.println("Playing CD: " + getTitle() + " - Length: " + getLength());
         for (Track track : tracks) {
-            if (track.getLength() > 0) {
-                System.out.println("Playing track: " + track.getTitle() + " - " + track.getLength());
-            } else {
-                System.out.println("Track " + track.getTitle() + " cannot be played.");
+            try {
+                track.play();
+            } catch (PlayerException e) {
+                System.err.println(e.getMessage());
+                throw new PlayerException("ERROR: Some track(s) could not be played");
             }
         }
     }

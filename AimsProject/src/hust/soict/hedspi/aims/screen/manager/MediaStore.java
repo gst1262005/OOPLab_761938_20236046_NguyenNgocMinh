@@ -2,6 +2,7 @@ package hust.soict.hedspi.aims.screen.manager;
 
 import java.awt.*;
 import javax.swing.*;
+import hust.soict.hedspi.aims.exception.PlayerException;
 import hust.soict.hedspi.aims.media.Media;
 import hust.soict.hedspi.aims.media.Playable;
 
@@ -53,6 +54,19 @@ public class MediaStore extends JPanel {
     }
 
     private void showPlayDialog() {
+        if (media instanceof Playable) {
+            try {
+                ((Playable) media).play();
+            } catch (PlayerException e) {
+                System.err.println(e.getMessage());
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(this,
+                        e.getMessage(),
+                        "Play Error",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        }
         JDialog dialog = new JDialog();
         dialog.setTitle("Playing Media");
         dialog.setSize(300, 200);
