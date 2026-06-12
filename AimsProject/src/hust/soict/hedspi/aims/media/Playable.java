@@ -1,8 +1,7 @@
 package hust.soict.hedspi.aims.media;
 
-// Interface dành cho media có thể play
-public interface Playable {
+import hust.soict.hedspi.aims.exception.PlayerException;
 
-    // Hàm play
-    public void play();
+public interface Playable {
+    void play() throws PlayerException;
 }

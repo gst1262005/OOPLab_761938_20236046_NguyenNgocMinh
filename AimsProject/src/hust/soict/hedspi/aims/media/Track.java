@@ -1,10 +1,12 @@
 package hust.soict.hedspi.aims.media;
 
+import hust.soict.hedspi.aims.exception.PlayerException;
+
 public class Track extends Media implements Playable {
     private int length;
 
     public Track(String title, int length) {
-        super(0, title, "Track", 0f); // gọi constructor Media với id=0, category="Track", cost=0
+        super(0, title, "Track", 0f);
         this.length = length;
     }
 
@@ -20,10 +22,10 @@ public class Track extends Media implements Playable {
     }
 
     @Override
-    public void play() {
+    public void play() throws PlayerException {
         if (length <= 0) {
-            System.out.println("Track cannot be played.");
-            return;
+            System.err.println("ERROR: Track length is invalid.");
+            throw new PlayerException("ERROR: Track length is invalid.");
         }
         System.out.println("Playing track: " + getTitle() + " - Length: " + length);
     }
